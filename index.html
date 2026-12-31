@@ -9,39 +9,92 @@
 <link rel="canonical" href="https://matrixdemodisk-dev.github.io/magic-storage-guard-docs/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231249a1'/%3E%3Cpath d='M9 12h14v10H9z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12 12V9h8v3' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#fafbfc;--fg:#17212c;--link:#1249a1}
-@media (prefers-color-scheme:dark){:root{--bg:#10151b;--fg:#e6ebf0;--link:#8ab4f8}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{max-width:48rem;margin:4rem auto;padding:0 1.4rem;font:1.125rem/1.6 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
-a{color:var(--link)}
+:root{--bg:#fafbfc;--fg:#17212c;--link:#1249a1;--muted:#4c5a69;--line:#d5dce4;--note:#fff6e0;--note-line:#b77a00}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--fg:#e6ebf0;--link:#8ab4f8;--muted:#a9b6c4;--line:#2c3744;--note:#2a2312;--note-line:#e0a93a}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:1.5rem}
+body{max-width:40rem;margin:4rem auto;padding:0 1.4rem;font:1.125rem/1.65 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-underline-offset:.15em}
 a:focus-visible{outline:2px solid;outline-offset:2px}
-h1,h2{line-height:1.2}
-section{margin:3rem 0}
-nav a{display:inline-block;margin-right:1.4rem;padding:.25rem 0}
-@media print{body{max-width:none;margin:0;color:#000;background:#fff}nav{display:none}a{color:inherit}}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.9rem,6vw,2.25rem);margin:0 0 .75rem}
+h2{font-size:1.625rem;margin:0 0 .5rem}
+h3{font-size:1.25rem;margin:2.5rem 0 .4rem}
+.points{margin:0 0 1rem;padding-left:1.25rem}
+.points li{margin:0 0 .6rem;text-wrap:pretty}
+p{margin:0 0 1rem;text-wrap:pretty}
+h3+p{margin-top:0}
+section{margin:2.5rem 0;padding-top:2.5rem;border-top:1px solid var(--line)}
+.lead{font-size:1.25rem;line-height:1.55}
+.date{color:var(--muted)}
+nav{margin:1.75rem 0 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.5rem}
+nav h2{font-size:1rem;margin:0 0 .25rem}
+nav ul{margin:0;padding:0;list-style:none;line-height:1.35}
+nav ul ul{columns:2;column-gap:1.25rem;margin:0 0 .25rem;padding-left:.9rem;border-left:2px solid var(--line)}
+nav ul ul li{break-inside:avoid}
+nav a,footer a{display:inline-block;padding:.3rem 0}
+.note{margin:1.25rem 0 0;padding:.9rem 1.1rem;border-left:4px solid var(--note-line);background:var(--note);font-weight:600}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media (max-width:26rem){body{margin-top:2.5rem}nav{padding:.75rem .85rem;font-size:1rem}nav ul ul{columns:1}}
+@media print{body{max-width:none;margin:0;color:#000;background:#fff}nav,footer{display:none}a{color:inherit}.note{background:none}}
 </style>
 </head>
 <body>
-<main>
+<main id="top">
 <h1>Magic Storage Guard</h1>
-<p>A personal utility that checks storage on its owner's Mac, reports problems, and copies specifically approved archives to the owner's Google Drive.</p>
-<nav aria-label="On this page"><a href="#privacy">Privacy policy</a><a href="#use">Personal use</a></nav>
+<p class="lead">A personal utility that checks storage on its owner's Mac, reports problems, and copies specifically approved archives to the owner's Google Drive.</p>
+<nav aria-labelledby="contents-heading">
+<h2 id="contents-heading">On this page</h2>
+<ul>
+<li><a href="#privacy">Privacy policy</a>
+<ul>
+<li><a href="#access">What it can access</a></li>
+<li><a href="#records">What is stored, and where</a></li>
+<li><a href="#credentials">Credentials</a></li>
+<li><a href="#sharing">Sharing and alerts</a></li>
+<li><a href="#revoke">Keeping, removing and revoking</a></li>
+<li><a href="#google">Google API rules</a></li>
+</ul>
+</li>
+<li><a href="#use">Personal use</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 <section id="privacy" aria-labelledby="privacy-heading">
 <h2 id="privacy-heading">Privacy policy</h2>
-<p>Effective <time datetime="2026-10-18">October 18, 2026</time>.</p>
+<p class="date">Effective <time datetime="2026-10-18">October 18, 2026</time>.</p>
 <p>This utility is for its owner's personal use. It is not a hosted file storage service or a public application accepting registrations.</p>
+<h3 id="access">What it can access</h3>
 <p>With the owner's permission, the utility uses Google's Drive file permission to create a private archive folder, upload approved archive files, and read those files to verify that they can be recovered. This permission does not grant general access to all files in the owner's Google Drive.</p>
+<h3 id="records">What is stored, and where</h3>
 <p>The utility reads the connected Google account identity and storage quota to check that uploads go to the intended account. Local records include archive names, original locations, sizes, checksums, cloud file links and transfer status. These records stay on the owner's Mac. Approved archive contents and archive metadata are sent to Google Drive.</p>
+<h3 id="credentials">Credentials</h3>
 <p>Google credentials are stored encrypted on the Mac using a key protected by the operating system's Keychain. Credentials are not included in archive catalogs or notifications.</p>
-<p>The transfer worker does not sell data, use advertising or analytics, share archives publicly, or send archive contents to an AI model. If the owner enables Telegram alerts, brief storage or transfer status messages go to the owner's configured private chat. Those messages do not include archive contents, file names or Google credentials.</p>
-<p>Cloud copies remain in the owner's Google Drive until the owner removes them. The owner controls their sharing and retention through Google Drive. The owner can revoke this utility's access in the Google account's third party connections settings, stop the local worker, and remove its local records. Revoking access stops future transfers and does not remove existing archive copies.</p>
+<h3 id="sharing">Sharing and alerts</h3>
+<ul class="points">
+<li>The transfer worker does not sell data, use advertising or analytics, share archives publicly, or send archive contents to an AI model.</li>
+<li>If the owner enables Telegram alerts, brief storage or transfer status messages go to the owner's configured private chat.</li>
+<li>Those messages do not include archive contents, file names or Google credentials.</li>
+</ul>
+<h3 id="revoke">Keeping, removing and revoking</h3>
+<ul class="points">
+<li>Cloud copies remain in the owner's Google Drive until the owner removes them.</li>
+<li>The owner controls their sharing and retention through Google Drive.</li>
+<li>The owner can revoke this utility's access in the Google account's third party connections settings, stop the local worker, and remove its local records.</li>
+<li>Revoking access stops future transfers and does not remove existing archive copies.</li>
+</ul>
+<h3 id="google">Google API rules</h3>
 <p>Magic Storage Guard's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
-<p>Questions or corrections can be reported through the <a href="https://github.com/matrixdemodisk-dev/magic-storage-guard-docs/issues">documentation issue tracker</a>. Do not post private files, credentials or account details there.</p>
 </section>
 <section id="use" aria-labelledby="use-heading">
 <h2 id="use-heading">Personal use</h2>
-<p>This utility is maintained for its owner's own computer. Copies and checks reduce recovery risk, but cannot guarantee that other applications will stop using disk space. Upload progress is separate from completed recovery verification. Important files must be preserved, and an incomplete transfer must never be treated as a verified backup.</p>
+<p>This utility is maintained for its owner's own computer. Copies and checks reduce recovery risk, but cannot guarantee that other applications will stop using disk space. Upload progress is separate from completed recovery verification.</p>
+<p class="note">Important files must be preserved, and an incomplete transfer must never be treated as a verified backup.</p>
+</section>
+<section id="contact" aria-labelledby="contact-heading">
+<h2 id="contact-heading">Contact</h2>
+<p>Questions or corrections can be reported through the <a href="https://github.com/matrixdemodisk-dev/magic-storage-guard-docs/issues">documentation issue tracker</a>. Do not post private files, credentials or account details there.</p>
 </section>
 </main>
+<footer><a href="#top">Back to top</a></footer>
 </body>
 </html>
